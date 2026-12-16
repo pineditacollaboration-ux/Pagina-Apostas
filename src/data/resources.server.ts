@@ -9,6 +9,8 @@ const resources = {
   servicios: { file: "KellerServices.exe", env: "SAVAGEX_SERVICIOS_DOWNLOAD_URL" },
 } satisfies Record<ResourceId, { file: string; env: string }>;
 
+const releaseBase = "https://github.com/pineditacollaboration-ux/Pagina-Apostas/releases/download/recursos-v1/";
+
 function downloadLocation(id: ResourceId): { url: string } | { path: string; file: string } | null {
   const resource = resources[id];
   const value = process.env[resource.env]?.trim();
@@ -22,7 +24,7 @@ function downloadLocation(id: ResourceId): { url: string } | { path: string; fil
     const path = join(process.cwd(), "exes", resource.file);
     if (existsSync(path) && statSync(path).isFile()) return { path, file: resource.file };
   }
-  return null;
+  return { url: new URL(resource.file, releaseBase).href };
 }
 
 export function resourceAvailability(): Record<ResourceId, boolean> {
