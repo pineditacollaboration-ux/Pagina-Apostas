@@ -3,7 +3,7 @@ import { Activity, ScanLine, ShieldCheck } from "lucide-react";
 export const resourceItems = [
   {
     id: "scanner", path: "/scanner", label: "Scanner", icon: ScanLine,
-    menuDescription: "Análisis del equipo",
+    menuDescription: "Seguridad y juego limpio",
     eyebrow: "Análisis de equipo", title: "Scanner",
     description: "Prepara el análisis de tu equipo antes de participar en una partida.",
     tags: ["Análisis del equipo", "Windows", "Guía de uso"],
