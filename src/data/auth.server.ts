@@ -7,25 +7,29 @@ import { parseEnv } from "node:util";
 try { process.loadEnvFile?.(); } catch { /* No hay archivo .env local. */ }
 
 type Membership = "joined" | "pending" | "outside" | "unknown";
-type Session = { id: string; name: string; avatar: string | null; exp: number;
+type Session = { id: string; name: string; avatar: string | null; exp: number; issuedAt?: number;
   joinStatus?: Membership | "failed"; membershipCheckedAt?: number };
 type OAuthState = { state: string; verifier: string; exp: number };
 const sessionName = (secure: boolean) => secure ? "__Host-sx_session" : "sx_session";
 const stateName = (secure: boolean) => secure ? "__Host-sx_oauth" : "sx_oauth";
 const statePath = (secure: boolean) => secure ? "/" : "/auth/discord";
-const sessionSeconds = 60 * 60 * 24 * 7;
+const dayMs = 24 * 60 * 60 * 1000;
+const sessionSeconds = 90 * dayMs / 1000;
+const maxSessionMs = 365 * dayMs;
 
 function config() {
   const clientId = process.env.DISCORD_CLIENT_ID;
+  const clientSecret = process.env.DISCORD_CLIENT_SECRET;
   const secret = process.env.AUTH_SESSION_SECRET;
-  const redirect = process.env.DISCORD_REDIRECT_URI || "http://127.0.0.1:5173/auth/discord/callback";
-  if (!clientId || !/^\d{17,20}$/.test(clientId) || !secret || secret.length < 32) return null;
+  const redirect = process.env.DISCORD_REDIRECT_URI || (process.env.NODE_ENV !== "production"
+    ? "http://127.0.0.1:5173/auth/discord/callback" : undefined);
+  if (!clientId || !/^\d{17,20}$/.test(clientId) || !clientSecret || !secret || secret.length < 32 || !redirect) return null;
   try {
     const url = new URL(redirect);
     if (url.protocol !== "https:" && !(url.protocol === "http:" && ["127.0.0.1", "localhost"].includes(url.hostname))) return null;
     if (url.pathname !== "/auth/discord/callback" || url.search || url.hash) return null;
     return { clientId, secret, redirect: url.toString(), secure: url.protocol === "https:", origin: url.origin,
-      clientSecret: process.env.DISCORD_CLIENT_SECRET };
+      clientSecret };
   } catch { return null; }
 }
 
@@ -66,6 +70,21 @@ export function readSession(request: Request): Session | null {
   if (!settings) return null;
   const session = unseal<Session>(cookieValue(request, sessionName(settings.secure)), settings.secret);
   return session && /^\d{17,20}$/.test(session.id) && typeof session.name === "string" ? session : null;
+}
+
+// Renueva la sesión propia de la web sin guardar el token de Discord en el navegador.
+export function renewedSessionCookie(request: Request): string | null {
+  const settings = config();
+  const session = readSession(request);
+  if (!settings || !session) return null;
+  const now = Date.now();
+  const issuedAt = session.issuedAt ?? session.exp - 7 * dayMs;
+  if (!Number.isFinite(issuedAt) || issuedAt > now || now - issuedAt >= maxSessionMs) return null;
+  if (session.issuedAt && session.exp - now > 60 * dayMs) return null;
+  const exp = Math.min(now + sessionSeconds * 1000, issuedAt + maxSessionMs);
+  if (exp <= session.exp) return null;
+  const renewed = { ...session, issuedAt, exp };
+  return cookie(sessionName(settings.secure), seal(renewed, settings.secret), Math.floor((exp - now) / 1000), settings.secure);
 }
 export function publicUser(session: Session | null, membership?: Membership) {
   if (!session) return null;
@@ -188,8 +207,9 @@ export async function finishDiscordLogin(request: Request) {
     if (joinStatus === "outside") joinStatus = await joinCommunity(user.id, token.access_token);
     const guildId = communityGuildId();
     if (guildId) membershipCache.delete(`${guildId}:${user.id}`);
+    const issuedAt = Date.now();
     const session: Session = { id: user.id, name: (user.global_name || user.username).slice(0, 100),
-      avatar: user.avatar || null, joinStatus, membershipCheckedAt: Date.now(), exp: Date.now() + sessionSeconds * 1000 };
+      avatar: user.avatar || null, joinStatus, membershipCheckedAt: issuedAt, issuedAt, exp: issuedAt + sessionSeconds * 1000 };
     return redirectTo("/perfil", [clearState, cookie(sessionName(settings.secure), seal(session, settings.secret), sessionSeconds, settings.secure)]);
   } catch { return fail(); }
 }
