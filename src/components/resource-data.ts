@@ -23,7 +23,8 @@ export const resourceItems = [
     description: "Consulta los pasos para preparar los servicios de Windows antes del análisis.",
     tags: ["Windows", "Preparación del sistema", "Guía de uso"],
     product: "KellerServices", caption: "Interfaz de servicios",
-    steps: ["Descarga el activador desde el enlace disponible.", "Verifica el origen del archivo y revisa los cambios que solicita.", "Sigue las indicaciones del administrador para preparar el sistema.", "Reinicia el equipo solo si la herramienta lo indica."],
+    steps: ["Descarga el activador desde el enlace disponible.", "Verifica el origen del archivo y revisa los cambios que solicita.", "Sigue las indicaciones del administrador para preparar el sistema.", "Guarda tu trabajo y reinicia la PC al finalizar."],
+    systemItems: ["PcaSvc", "PlugPlay", "DPS", "DiagTrack", "SysMain", "Sysmon", "EventLog", "Firewall", "TPM", "Secure Boot"],
   },
 ] as const;
 

@@ -1,131 +1,43 @@
-/* Navidad: nieve en profundidad, guirnaldas y detalles ilustrados. */
+/* Nieve ligera sobre todas las páginas, sin capas que intercepten clics. */
 .holiday-atmosphere {
-  position: fixed; inset: 0; z-index: 35; overflow: hidden; pointer-events: none;
-  contain: strict;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+  pointer-events: none;
 }
-.holiday-sprite { position: absolute; }
 .holiday-snowflake {
-  position: absolute; top: 0; left: var(--snow-x); width: var(--snow-size); height: var(--snow-size);
-  border-radius: 50%; background: #d9f3ff; color: #d2f3ff;
-  box-shadow: 0 0 5px #c7edff70; opacity: 0;
-  animation: holiday-snowfall var(--snow-time) var(--snow-delay) linear infinite;
-  will-change: transform;
+  position: absolute;
+  top: -36px;
+  left: var(--snow-x);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #f5fbff;
+  box-shadow: 0 0 4px #dceeff80;
+  opacity: .85;
+  animation: savagex-snowfall var(--snow-time) linear var(--snow-delay) infinite;
 }
-.holiday-snowflake.is-crystal { background: none; border-radius: 0; box-shadow: none; }
-.holiday-snowflake svg { display: block; width: 100%; height: 100%; color: #e5f8ff; filter: drop-shadow(0 0 3px #9fdcffb0) drop-shadow(0 1px 1px #436b85); }
-.holiday-snowflake.is-distant { filter: blur(1px); opacity: .35; }
-.holiday-atmosphere.is-paused .holiday-snowflake { animation-play-state: paused; }
-.holiday-corner { position: absolute; bottom: 15px; width: clamp(100px, 13vw, 210px); opacity: .9; filter: drop-shadow(0 3px 5px #071410aa); }
-.holiday-corner-left { left: -20px; transform: scaleX(-1); }
-.holiday-corner-right { right: -15px; }
-.holiday-snow-bank { position: absolute; bottom: 0; left: 0; width: 100%; height: clamp(12px, 2vw, 32px); }
-.holiday-lights { animation: holiday-lights-glow 3.8s ease-in-out infinite alternate; }
-@keyframes holiday-lights-glow { from { filter: brightness(.88); } to { filter: brightness(1.22) drop-shadow(0 0 3px #f6be7250); } }
-@keyframes holiday-snowfall {
-  0% { transform: translate3d(0, -12vh, 0) rotate(0); opacity: 0; }
-  8% { opacity: .68; }
-  48% { transform: translate3d(calc(var(--snow-drift) * .65), 49vh, 0) rotate(100deg); opacity: .72; }
-  85% { opacity: .6; }
-  100% { transform: translate3d(var(--snow-drift), 112vh, 0) rotate(210deg); opacity: 0; }
+.holiday-snowflake.is-light { opacity: .48; }
+.holiday-snowflake.is-crystal { background: none; box-shadow: none; color: #e8f6ff; }
+.holiday-snowflake > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 2px #d5eaff) drop-shadow(0 1px 2px #45627c);
 }
-.holiday-snow-toggle {
-  position: fixed; z-index: 55; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 999px;
-  border: 1px solid #7ca7b35c; background: #142329ed; color: #d0ecf4;
-  box-shadow: 0 3px 15px #0006; font: 600 12px/1.2 Inter, system-ui, sans-serif;
-}
-.holiday-snow-toggle svg { width: 17px; height: 17px; }
-.holiday-snow-toggle:hover { border-color: #a6d7e5; }
-.holiday-snow-toggle:focus-visible { outline: 2px solid #c7ecf8; outline-offset: 3px; }
-.holiday-snow-toggle[aria-pressed="true"] { color: #a7b3bb; background: #202329ed; }
-
-.site-header, .tr-top { position: sticky; top: 0; }
-.site-header { padding-top: 22px; border-bottom-color: #547b7966; }
-.holiday-lights {
-  position: absolute; top: 0; left: 0; width: 100%; height: 28px; display: block; overflow: hidden;
-  pointer-events: none; background: linear-gradient(#d4e7e81c, transparent 45%);
-}
-.site-header .brand-mark { position: relative; overflow: hidden; border-color: #c6a36b; }
-.brand-hat { position: absolute; width: 42%; height: auto; left: 27%; top: 1%; transform: rotate(-13deg); pointer-events: none; }
-.site-header .nav-link[data-status="active"] { background: linear-gradient(135deg, #21392e, #382318); }
-.site-header .nav-link[data-status="active"]::after { background: linear-gradient(90deg, #64b895, #e7bd74, #ef6553); }
-
-.site-shell {
-  background: radial-gradient(ellipse at 0 12%, #19372a24, transparent 27%),
-    radial-gradient(ellipse at 100% 36%, #29424b17, transparent 30%);
-}
-.holiday-edition {
-  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 6px 12px;
-  border: 1px solid #7aa99b70; border-radius: 999px; color: #c6e7dc;
-  background: linear-gradient(120deg, #214737b3, #2c3020a8); box-shadow: inset 0 1px #d6f2df26;
-  font: 650 clamp(13px, 1vw, 17px)/1.3 Inter, system-ui, sans-serif;
-}
-.holiday-edition svg { width: 19px; height: 19px; color: #b4e7f2; }
-.section-crystal { display: inline-block; width: 1.05em; height: 1.05em; color: #b1e3ee; vertical-align: -.14em; margin-right: .22em; }
-.section-title > p .section-crystal { margin-right: 0; }
-
-.holiday-mascot {
-  position: absolute; z-index: 1; bottom: 6%; left: 50%; height: 83%; aspect-ratio: 384 / 690;
-  max-width: 62%; transform: translateX(-50%); animation: mascot-idle 4.5s ease-in-out infinite;
-}
-.holiday-mascot .hero-mascot {
-  position: static; display: block; width: 100%; height: 100%; transform: none; animation: none;
-  object-fit: contain; object-position: center;
-}
-.mascot-hat {
-  position: absolute; top: 4%; left: 20%; width: 52%; height: auto; transform: rotate(-13deg);
-  filter: drop-shadow(0 3px 3px #23130c80); pointer-events: none;
-}
-.hero-sprig, .profile-sprig, .live-sprig, .footer-sprig, .tr-sprig {
-  position: absolute; pointer-events: none; height: auto;
-}
-.hero-sprig { top: -5px; right: -7px; width: clamp(105px, 27%, 205px); z-index: 2; }
-.profile-login-card { position: relative; overflow: hidden; }
-.profile-sprig { top: -8px; right: -6px; width: clamp(82px, 10%, 155px); z-index: 2; }
-.live-sprig { top: -12px; right: 0; width: clamp(105px, 12vw, 205px); opacity: .83; z-index: 0; }
-.live-hero-inner { position: relative; z-index: 1; }
-.rank-hero-icon { position: relative; }
-.rank-hat { position: absolute; width: 46%; top: -8%; left: 18%; transform: rotate(-15deg); }
-.site-footer { position: relative; overflow: hidden; border-top-color: #83b3a15e; }
-.footer-sprig { width: 105px; top: -20px; left: calc(50% - 52px); opacity: .8; }
-.tr-top { padding-top: 19px; }
-.tr-brand { position: relative; }
-.tr-hat { position: absolute; width: 27px; left: -2px; top: -8px; transform: rotate(-13deg); pointer-events: none; }
-.tr-sprig { top: -12px; right: 160px; width: 105px; z-index: 1; opacity: .8; }
-
-/* Bordes escarchados y luces cálidas en superficies de cada sección. */
-.site-shell :is(.match-card, .profile-stat, .live-empty, .rank-empty, .rank-table-wrap, .live-summary, .profile-heading),
-.tr-page :is(.tr-hero, .tr-activity) {
-  border-top-color: #78a5a365;
-  box-shadow: inset 0 1px 0 #c4e8e017;
-}
-.hero-section::after, .live-hero::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none;
-  background: linear-gradient(90deg, #729b9b45, #c4e6e7b0 22%, #527e6960 48%, #c4e6e7a0 78%, #729b9b45);
-}
-.site-shell .stat-icon, .site-shell .live-section-icon, .site-shell .profile-stat-icon {
-  border-color: #8cb5a65e; background: linear-gradient(145deg, #284237, #262722); color: #c5e5dd;
-}
-.site-shell .profile-section-title p, .site-shell .home-stats-heading p, .site-shell .live-section-heading p,
-.site-shell .rank-filter-row p { color: #abd9d4; }
-
-@media (max-width: 900px) {
-  .holiday-snowflake:nth-of-type(3n) { display: none; }
-  .footer-sprig { display: none; }
+@keyframes savagex-snowfall {
+  from { transform: translate3d(0, 0, 0) rotate(-12deg); }
+  to {
+    transform: translate3d(var(--snow-drift), calc(100vh + 72px), 0) rotate(24deg);
+    transform: translate3d(var(--snow-drift), calc(100dvh + 72px), 0) rotate(24deg);
+  }
 }
 @media (max-width: 680px) {
-  .site-header { padding-top: 18px; }
-  .holiday-snowflake:nth-of-type(3n) { display: none; }
-  .holiday-corner { width: 90px; opacity: .8; }
-  .holiday-snow-toggle { padding: 8px; }
-  .holiday-snow-toggle span { display: none; }
-  .hero-sprig { width: 105px; }
-  .profile-sprig { width: 76px; opacity: .8; }
-  .live-sprig { width: 90px; opacity: .55; }
-  .tr-sprig { display: none; }
-  .holiday-edition { margin-bottom: 12px; }
+  .holiday-snowflake:nth-child(3n) { display: none; }
 }
+/* En movimiento reducido, los copos caen más despacio y en menor cantidad. */
 @media (prefers-reduced-motion: reduce) {
-  .holiday-atmosphere:not(.is-forced) .holiday-snowflake { animation-play-state: paused; }
-  .holiday-lights { animation: none; }
+  .holiday-atmosphere .holiday-snowflake { animation-duration: 38s !important; }
+  .holiday-snowflake:nth-child(4n + 2) { display: none; }
 }

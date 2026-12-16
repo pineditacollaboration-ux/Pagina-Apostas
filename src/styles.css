@@ -213,7 +213,10 @@
 @utility animate-shine { animation: shine 4s ease-in-out infinite; }
 @utility animate-scan { animation: scan 6s linear infinite; }
 @utility animate-slash { stroke-dasharray: 400; animation: slash 1.2s cubic-bezier(.7,0,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *:not(.holiday-snowflake), *::before, *::after { animation: none !important; }
+  *, *::before, *::after { transition: none !important; }
+}
 @layer base { body { font-family: var(--font-sans); } h1,h2,h3 { font-family: var(--font-display); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes reveal { from { transform: translateY(105%); } to { transform: none; } }

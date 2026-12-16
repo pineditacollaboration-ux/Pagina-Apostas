@@ -4,12 +4,11 @@ import { resourceItems } from "@/components/resource-data";
 import { DiscordIcon } from "@/components/discord-icon";
 import type { SessionUser } from "@/data/profile";
 import mascot from "@/assets/savagex-mascota.webp";
-import { HolidayLights, SantaHat } from "@/components/holiday-decor";
 
 export function Logo() {
   return (
     <Link to="/" aria-label="SavageX Apostas, inicio" className="brand-lockup">
-      <span className="brand-mark"><img src={mascot} alt="" width={72} height={72} className="h-full w-full object-contain" /><SantaHat id="brand-hat" className="brand-hat" /></span>
+      <span className="brand-mark"><img src={mascot} alt="" width={72} height={72} className="h-full w-full object-contain" /></span>
       <span className="brand-name">SavageX <small>Apostas</small></span>
     </Link>
   );
@@ -26,7 +25,6 @@ export function Header({ user }: { user: SessionUser | null }) {
   const resourceActive = resourceItems.some((item) => item.path === pathname);
   return (
     <header className="site-header">
-      <HolidayLights />
       <div className="site-container header-inner">
         <Logo />
         <nav aria-label="Navegación principal" className="site-nav">

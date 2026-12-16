@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Activity, ListOrdered, Radio, Swords, WifiOff } from "lucide-react";
 import { MatchCard } from "@/components/competition/match-card";
 import { competitionQuery, formatStake, useCompetition } from "@/data/competition";
-import { HolidayCrystal, HolidaySprig } from "@/components/holiday-decor";
+import { HolidayCrystal } from "@/components/holiday-decor";
 
 export const Route = createFileRoute("/envivo")({
   head: () => ({ meta: [
@@ -25,7 +25,6 @@ function Live() {
   return (
     <div className="live-page">
       <section className="live-hero">
-        <HolidaySprig id="live-sprig" className="live-sprig" />
         <div className="site-container live-hero-inner">
           <div>
             <div className={`live-connection ${data.connected ? "is-connected" : ""}`}>

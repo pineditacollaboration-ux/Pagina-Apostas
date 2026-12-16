@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Fragment, useMemo, useState, type ReactNode } from "react";
 import { TranscriptIcon, namedTranscriptEmoji, unicodeTranscriptEmoji, type TranscriptIconName } from "@/components/transcript-icon";
 import { getTranscript } from "@/data/transcript.functions";
-import { HolidayLights, HolidaySprig, SantaHat } from "@/components/holiday-decor";
 import type { DiscordComponent, DiscordEmbed, TranscriptMessage } from "@/data/transcript";
 import { previewTranscript } from "@/data/transcript-preview";
 import mascot from "@/assets/savagex-mascota.webp";
@@ -238,14 +237,13 @@ function TranscriptPage() {
   ];
   return <div className="tr-page">
     {preview && <div className="tr-preview-banner">VISTA PREVIA · DATOS DE EJEMPLO</div>}
-    <header className="tr-top"><HolidayLights /><div className="tr-top-inner">
-      <div className="tr-brand"><Avatar name={m.guildName} url={m.guildIcon} /><SantaHat id="transcript-hat" className="tr-hat" /><div>
+    <header className="tr-top"><div className="tr-top-inner">
+      <div className="tr-brand"><Avatar name={m.guildName} url={m.guildIcon} /><div>
         <strong>SAVAGEX <span>APOSTAS</span></strong><p>Archivo de partidas</p></div></div>
       <button className="tr-copy" onClick={copy}><TranscriptIcon name={copied ? "check" : "link"} size={18} /> {copied ? "Copiado" : "Copiar enlace"}</button>
     </div></header>
     <section className="tr-hero" aria-label="Resumen de partida">
       <div className="tr-hero-main">
-        <HolidaySprig id="transcript-sprig" className="tr-sprig" />
         <ArchiveArtwork />
         <div className="tr-hero-content">
           <div className="tr-eyebrow"><TranscriptIcon name="archive" size={17} /> TRANSCRIPCIÓN DE FILA</div>

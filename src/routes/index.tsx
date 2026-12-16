@@ -3,7 +3,7 @@ import { Activity, ShieldCheck, Swords, Trophy, Users, WifiOff, type LucideIcon 
 import { CutButton, DISCORD_URL, MatchCard, SectionTitle } from "@/components/site";
 import mascot from "@/assets/savagex-mascota.webp";
 import { competitionQuery, useCompetition } from "@/data/competition";
-import { HolidayCrystal, HolidaySprig, SantaHat } from "@/components/holiday-decor";
+import { HolidayCrystal } from "@/components/holiday-decor";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -32,7 +32,6 @@ function Index() {
         <div className="hero-atmosphere" aria-hidden />
         <div className="site-container hero-layout">
           <div className="hero-copy">
-            <div className="holiday-edition"><HolidayCrystal /> Edición navideña</div>
             <p className="hero-eyebrow">Comunidad de Free Fire</p>
             <h1 className="hero-title">SavageX <span className="hero-title-brand">Apostas</span></h1>
             <p className="hero-description">Partidas mediadas, rankings y eventos para la comunidad competitiva de Free Fire.</p>
@@ -42,11 +41,10 @@ function Index() {
             </div>
           </div>
           <div className="mascot-stage" aria-label="Mascota oficial de SavageX Apostas">
-            <HolidaySprig id="hero-sprig" className="hero-sprig" />
             <div className="mascot-stage-aura" aria-hidden />
             <span className="mascot-stage-orbit mascot-stage-orbit-one" aria-hidden />
             <span className="mascot-stage-orbit mascot-stage-orbit-two" aria-hidden />
-            <div className="holiday-mascot"><img className="hero-mascot" src={mascot} alt="Mascota de SavageX Apostas" /><SantaHat id="mascot-hat" className="mascot-hat" /></div>
+            <img className="hero-mascot" src={mascot} alt="Mascota de SavageX Apostas" />
           </div>
         </div>
       </section>
