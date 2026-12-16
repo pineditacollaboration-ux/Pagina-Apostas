@@ -4,7 +4,6 @@ import { PlayerAvatar } from "@/components/player-avatar";
 import { DiscordIcon } from "@/components/discord-icon";
 import { DISCORD_URL } from "@/config/community";
 import { getMyProfile } from "@/data/profile.functions";
-import { HolidayCrystal } from "@/components/holiday-decor";
 
 export const Route = createFileRoute("/perfil")({
   validateSearch: (search: Record<string, unknown>): { error?: string; reason?: string } => ({
@@ -73,7 +72,7 @@ function Profile() {
         : <a href="/auth/discord">Verificar con Discord <ArrowRight size={17} aria-hidden /></a>}
     </div>}
     <>
-      <div className="profile-section-title"><p><HolidayCrystal className="section-crystal" /> Rendimiento</p><h2>Estadísticas</h2></div>
+      <div className="profile-section-title"><p>Rendimiento</p><h2>Estadísticas</h2></div>
       <div className="profile-stats">
         {([{ label: "Partidas", value: stats?.played, icon: Swords }, { label: "Victorias", value: stats?.wins, icon: Trophy },
           { label: "Racha actual", value: stats?.streak, icon: Flame }]).map(({ label, value, icon: Icon }) =>

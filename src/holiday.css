@@ -30,9 +30,6 @@
 .site-header, .tr-top { padding-top: 25px; }
 .holiday-trim { position: absolute; inset: 0 0 auto; height: 29px; overflow: hidden; pointer-events: none; }
 .holiday-light-string { display: block; width: 100%; height: 29px; }
-.trim-bow { position: absolute; top: -1px; width: 39px; height: 29px; filter: drop-shadow(0 2px 2px #0009); }
-.trim-bow-left { left: clamp(12px, 3vw, 56px); }
-.trim-bow-right { right: clamp(12px, 3vw, 56px); }
 .mascot-figure {
   position: absolute; z-index: 1; bottom: 6%; left: 50%; height: 83%;
   aspect-ratio: 384 / 690; transform: translateX(-50%); animation: mascot-idle 4.5s ease-in-out infinite;
@@ -42,16 +39,10 @@
   object-fit: contain; object-position: center bottom;
 }
 .mascot-snow-hat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #36161980); }
-.stage-bow {
-  position: absolute; z-index: 2; top: 8px; right: 12px; width: clamp(48px, 8%, 92px);
-  height: auto; pointer-events: none; filter: drop-shadow(0 4px 5px #0008);
-}
 @media (max-width: 680px) {
   .holiday-snowflake:nth-of-type(4n + 1) { display: none; }
   .site-header, .tr-top { padding-top: 21px; }
-  .trim-bow { width: 32px; height: 24px; }
   .mascot-figure { height: 82%; }
-  .stage-bow { top: 5px; right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .holiday-atmosphere .holiday-snowflake { animation-duration: 42s !important; animation-delay: var(--snow-reduced-delay) !important; }

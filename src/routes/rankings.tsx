@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, CalendarDays, Clock3, Flame, Medal, Trophy } from "lucide-react";
 import { competitionQuery, useCompetition, type RankingPeriod } from "@/data/competition";
-import { HolidayCrystal } from "@/components/holiday-decor";
 
 export const Route = createFileRoute("/rankings")({
   head: () => ({ meta: [
@@ -41,7 +40,7 @@ function Rankings() {
     </section>
     <div className="site-container rank-content">
       <div className="rank-filter-row">
-        <div><p><HolidayCrystal className="section-crystal" /> Clasificación</p><h2>{selected.title}</h2>
+        <div><p>Clasificación</p><h2>{selected.title}</h2>
           <small>{period === "all" ? "Incluye ajustes manuales. La racha se calcula con partidas registradas."
             : "Se calcula con las partidas finalizadas en este período."}</small></div>
         <div className="rank-periods" role="group" aria-label="Período del ranking">

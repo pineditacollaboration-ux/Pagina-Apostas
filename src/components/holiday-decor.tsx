@@ -1,14 +1,5 @@
 import type { CSSProperties } from "react";
 
-export function HolidayCrystal({ className = "" }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-    {[0, 60, 120].map(angle => <g key={angle} transform={`rotate(${angle} 16 16)`}>
-      <path d="M16 2v28M11 6l5 4 5-4M11 26l5-4 5 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
-    </g>)}
-    <circle cx="16" cy="16" r="2.4" fill="currentColor" />
-  </svg>;
-}
-
 // Una semilla fija mantiene la misma distribución al renderizar en servidor y cliente.
 const snow = (() => {
   let seed = 0x72a4b19d;

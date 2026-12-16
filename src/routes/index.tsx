@@ -3,8 +3,7 @@ import { Activity, ShieldCheck, Swords, Trophy, Users, WifiOff, type LucideIcon 
 import { CutButton, DISCORD_URL, MatchCard, SectionTitle } from "@/components/site";
 import mascot from "@/assets/savagex-mascota.webp";
 import { competitionQuery, useCompetition } from "@/data/competition";
-import { HolidayCrystal } from "@/components/holiday-decor";
-import { HolidayBow, MascotSnowHat } from "@/components/holiday-ornaments";
+import { MascotSnowHat } from "@/components/holiday-ornaments";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -42,7 +41,6 @@ function Index() {
             </div>
           </div>
           <div className="mascot-stage" aria-label="Mascota oficial de SavageX Apostas">
-            <HolidayBow className="stage-bow" />
             <div className="mascot-stage-aura" aria-hidden />
             <span className="mascot-stage-orbit mascot-stage-orbit-one" aria-hidden />
             <span className="mascot-stage-orbit mascot-stage-orbit-two" aria-hidden />
@@ -57,7 +55,7 @@ function Index() {
       <div className="home-dashboard">
       <section className="home-stats" aria-label="Estadísticas de la comunidad">
         <div className="site-container">
-          <div className="home-stats-heading"><p><HolidayCrystal className="section-crystal" /> Comunidad SavageX</p><h2>Resumen de actividad</h2></div>
+          <div className="home-stats-heading"><p>Comunidad SavageX</p><h2>Resumen de actividad</h2></div>
           <div className="stats-grid">
           {stats.map(({ value, label, icon: Icon }) => (
             <div key={label} className="stat-item">

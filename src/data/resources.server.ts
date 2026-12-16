@@ -27,10 +27,6 @@ function downloadLocation(id: ResourceId): { url: string } | { path: string; fil
   return { url: new URL(resource.file, releaseBase).href };
 }
 
-export function resourceAvailability(): Record<ResourceId, boolean> {
-  return { scanner: !!downloadLocation("scanner"), anticheat: !!downloadLocation("anticheat"), servicios: !!downloadLocation("servicios") };
-}
-
 export function serveResource(id: string): Response {
   if (!Object.hasOwn(resources, id)) return new Response(null, { status: 404 });
   const location = downloadLocation(id as ResourceId);

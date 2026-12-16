@@ -36,32 +36,6 @@ export function MascotSnowHat() {
   </svg>;
 }
 
-export function HolidayBow({ className = "" }: { className?: string }) {
-  const id = useArtId("bow");
-  return <svg className={className} viewBox="0 0 100 76" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id={`${id}-satin`} x1="0" y1="0" x2=".8" y2="1">
-        <stop stopColor="#ffb570" /><stop offset=".22" stopColor="#ee593b" /><stop offset=".48" stopColor="#b5252b" /><stop offset=".68" stopColor="#ed4935" /><stop offset="1" stopColor="#761928" />
-      </linearGradient>
-      <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1">
-        <stop stopColor="#ffe9a7" /><stop offset=".48" stopColor="#e8a748" /><stop offset="1" stopColor="#875127" />
-      </linearGradient>
-    </defs>
-    <g stroke="#761c26" strokeWidth="1.8" strokeLinejoin="round">
-      <path d="M44 33c-7 12-11 23-16 38l-7-9-11 3c7-15 18-29 32-36Z" fill={`url(#${id}-satin)`} />
-      <path d="M55 33c7 12 13 24 18 38l8-10 10 3c-6-14-18-28-34-35Z" fill={`url(#${id}-satin)`} />
-      <path d="M46 28C35 12 21 5 9 7 1 13 7 31 19 37c10 5 22 1 29-5Z" fill={`url(#${id}-satin)`} />
-      <path d="M54 28C65 12 79 5 91 7c8 6 2 24-10 30-10 5-22 1-29-5Z" fill={`url(#${id}-satin)`} />
-    </g>
-    <g fill="none" stroke="#ffd29a" strokeOpacity=".72" strokeLinecap="round">
-      <path d="M12 11c10 0 22 7 30 15M88 11c-10 0-22 7-30 15" strokeWidth="2" />
-      <path d="M40 38c-8 9-13 18-17 27M60 38c8 9 14 18 17 27" strokeWidth="1.4" />
-    </g>
-    <path d="M43 25q7-4 14 0l2 12q-9 6-18 0Z" fill={`url(#${id}-gold)`} stroke="#94602d" strokeWidth="1.6" />
-    <path d="M46 27q4-2 8 0" fill="none" stroke="#fff2c3" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>;
-}
-
 export function HolidayTrim() {
   const id = useArtId("lights");
   const colors = ["#ff724b", "#ffc568", "#6fd2a0", "#ffb354", "#ef5d4c"];
@@ -84,7 +58,5 @@ export function HolidayTrim() {
       </defs>
       <rect width="100%" height="29" fill={`url(#${id}-pattern)`} />
     </svg>
-    <HolidayBow className="trim-bow trim-bow-left" />
-    <HolidayBow className="trim-bow trim-bow-right" />
   </div>;
 }
