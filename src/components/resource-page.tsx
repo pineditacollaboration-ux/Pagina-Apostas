@@ -4,10 +4,11 @@ import { DISCORD_URL } from "@/config/community";
 import { resourceItems, type ResourceId } from "@/components/resource-data";
 import { ResourceIllustration } from "@/components/resource-illustration";
 import scannerImage from "@/assets/resource-scanner.png";
-import anticheatImage from "@/assets/resource-anticheat.png";
-import servicesImage from "@/assets/resource-servicios.png";
+import anticheatImage from "@/assets/resource-anticheat.jpg";
+import servicesImage from "@/assets/resource-servicios.jpg";
 
 const previews: Record<ResourceId, string> = { scanner: scannerImage, anticheat: anticheatImage, servicios: servicesImage };
+const previewSizes: Record<ResourceId, [number, number]> = { scanner: [530, 340], anticheat: [640, 535], servicios: [640, 296] };
 
 export function ResourcePage({ id, available }: { id: ResourceId; available: boolean }) {
   const item = resourceItems.find((entry) => entry.id === id)!;
@@ -31,7 +32,7 @@ export function ResourcePage({ id, available }: { id: ResourceId; available: boo
       <div className="resource-grid">
         <section className="resource-card resource-visual">
           <div className="resource-card-top"><span><FileImage size={20} aria-hidden /> Vista de la herramienta</span><span className="resource-platform"><Monitor size={15} aria-hidden /> Windows</span></div>
-          <div className="resource-image-frame"><img className="resource-preview-image" src={previews[id]} alt={`Captura de ${item.product}`} decoding="async" fetchPriority="high" /></div>
+          <div className="resource-image-frame"><img className="resource-preview-image" src={previews[id]} alt={`Captura de ${item.product}`} width={previewSizes[id][0]} height={previewSizes[id][1]} decoding="async" fetchPriority="high" /></div>
           <div className="resource-caption"><div><h2>{item.product}</h2><p>{item.caption}</p></div></div>
         </section>
         <section className="resource-card resource-steps">
