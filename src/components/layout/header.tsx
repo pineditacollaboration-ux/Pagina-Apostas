@@ -1,9 +1,10 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, House, Layers3, LogIn, Radio, Trophy } from "lucide-react";
-import { resourceItems } from "@/components/resource-data";
+import { Link } from "@tanstack/react-router";
+import { House, LogIn, Radio, Trophy } from "lucide-react";
+import { ResourceMenu } from "@/components/resource-menu";
 import { DiscordIcon } from "@/components/discord-icon";
 import type { SessionUser } from "@/data/profile";
 import mascot from "@/assets/savagex-mascota.webp";
+import { HolidayTrim } from "@/components/holiday-ornaments";
 
 export function Logo() {
   return (
@@ -21,22 +22,16 @@ const nav = [
 ] as const;
 
 export function Header({ user }: { user: SessionUser | null }) {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const resourceActive = resourceItems.some((item) => item.path === pathname);
   return (
     <header className="site-header">
+      <HolidayTrim />
       <div className="site-container header-inner">
         <Logo />
         <nav aria-label="Navegación principal" className="site-nav">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className="nav-link"><n.icon size={20} strokeWidth={1.8} aria-hidden />{n.label}</Link>
           ))}
-          <details className={`resource-menu ${resourceActive ? "is-active" : ""}`}>
-            <summary className="nav-link"><Layers3 size={20} strokeWidth={1.8} aria-hidden />Recursos<ChevronDown size={15} aria-hidden /></summary>
-            <div className="resource-menu-panel">
-              {resourceItems.map(({ path, label, icon: Icon }) => <Link key={path} to={path} className="resource-menu-link" onClick={(event) => { const details = event.currentTarget.closest("details"); if (details) details.open = false; }}><Icon size={20} aria-hidden />{label}</Link>)}
-            </div>
-          </details>
+          <ResourceMenu />
         </nav>
         {user ? <Link to="/perfil" preload={false} className="header-discord">
           <DiscordIcon size={23} /> Mi perfil

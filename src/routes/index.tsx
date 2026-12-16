@@ -4,6 +4,7 @@ import { CutButton, DISCORD_URL, MatchCard, SectionTitle } from "@/components/si
 import mascot from "@/assets/savagex-mascota.webp";
 import { competitionQuery, useCompetition } from "@/data/competition";
 import { HolidayCrystal } from "@/components/holiday-decor";
+import { HolidayBow, MascotSnowHat } from "@/components/holiday-ornaments";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -41,10 +42,14 @@ function Index() {
             </div>
           </div>
           <div className="mascot-stage" aria-label="Mascota oficial de SavageX Apostas">
+            <HolidayBow className="stage-bow" />
             <div className="mascot-stage-aura" aria-hidden />
             <span className="mascot-stage-orbit mascot-stage-orbit-one" aria-hidden />
             <span className="mascot-stage-orbit mascot-stage-orbit-two" aria-hidden />
-            <img className="hero-mascot" src={mascot} alt="Mascota de SavageX Apostas" />
+            <div className="mascot-figure">
+              <img className="hero-mascot" src={mascot} alt="Mascota de SavageX Apostas con gorro navideño" />
+              <MascotSnowHat />
+            </div>
           </div>
         </div>
       </section>

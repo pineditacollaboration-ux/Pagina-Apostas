@@ -1,43 +1,60 @@
-/* Nieve ligera sobre todas las páginas, sin capas que intercepten clics. */
-.holiday-atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: 35;
-  overflow: hidden;
-  pointer-events: none;
-}
+/* Nieve en tres profundidades, siempre de arriba hacia abajo. */
+.holiday-atmosphere { position: fixed; inset: 0; z-index: 35; overflow: hidden; pointer-events: none; }
+.snow-symbols { position: absolute; }
 .holiday-snowflake {
-  position: absolute;
-  top: -36px;
-  left: var(--snow-x);
-  width: var(--snow-size);
-  height: var(--snow-size);
-  border-radius: 50%;
-  background: #f5fbff;
-  box-shadow: 0 0 4px #dceeff80;
-  opacity: .85;
-  animation: savagex-snowfall var(--snow-time) linear var(--snow-delay) infinite;
+  position: absolute; top: -36px; left: var(--snow-x);
+  width: var(--snow-size); height: var(--snow-size);
+  color: #e6f5ff; opacity: var(--snow-opacity);
+  animation: sx-snow-fall var(--snow-time) linear var(--snow-delay) infinite;
 }
-.holiday-snowflake.is-light { opacity: .48; }
-.holiday-snowflake.is-crystal { background: none; box-shadow: none; color: #e8f6ff; }
-.holiday-snowflake > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 2px #d5eaff) drop-shadow(0 1px 2px #45627c);
+.snow-drift {
+  display: block; width: 100%; height: 100%;
+  animation: sx-snow-sway var(--snow-sway-time) ease-in-out var(--snow-delay) infinite alternate;
 }
-@keyframes savagex-snowfall {
-  from { transform: translate3d(0, 0, 0) rotate(-12deg); }
-  to {
-    transform: translate3d(var(--snow-drift), calc(100vh + 72px), 0) rotate(24deg);
-    transform: translate3d(var(--snow-drift), calc(100dvh + 72px), 0) rotate(24deg);
-  }
+.snow-drift svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 2px #a5ddff99); }
+.snow-drift i {
+  display: block; width: 100%; height: 100%; border-radius: 45% 60% 48% 55%;
+  background: radial-gradient(ellipse at 35% 30%, #fff 10%, #d6eeff 48%, #a2cbe6a0 75%, transparent 100%);
+  box-shadow: 0 0 4px #d5efff80;
+}
+.is-distant .snow-drift i { filter: blur(.65px); box-shadow: 0 0 3px #d5efff55; }
+@keyframes sx-snow-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, calc(100vh + 78px), 0); transform: translate3d(0, calc(100dvh + 78px), 0); }
+}
+@keyframes sx-snow-sway {
+  from { transform: translate3d(calc(var(--snow-sway) * -.5), 0, 0) rotate(0); }
+  to { transform: translate3d(var(--snow-sway), 0, 0) rotate(var(--snow-rotation)); }
+}
+.site-header, .tr-top { position: sticky; top: 0; }
+.site-header, .tr-top { padding-top: 25px; }
+.holiday-trim { position: absolute; inset: 0 0 auto; height: 29px; overflow: hidden; pointer-events: none; }
+.holiday-light-string { display: block; width: 100%; height: 29px; }
+.trim-bow { position: absolute; top: -1px; width: 39px; height: 29px; filter: drop-shadow(0 2px 2px #0009); }
+.trim-bow-left { left: clamp(12px, 3vw, 56px); }
+.trim-bow-right { right: clamp(12px, 3vw, 56px); }
+.mascot-figure {
+  position: absolute; z-index: 1; bottom: 6%; left: 50%; height: 83%;
+  aspect-ratio: 384 / 690; transform: translateX(-50%); animation: mascot-idle 4.5s ease-in-out infinite;
+}
+.mascot-figure .hero-mascot {
+  position: static; display: block; width: 100%; height: 100%; transform: none; animation: none;
+  object-fit: contain; object-position: center bottom;
+}
+.mascot-snow-hat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 2px 2px #36161980); }
+.stage-bow {
+  position: absolute; z-index: 2; top: 8px; right: 12px; width: clamp(48px, 8%, 92px);
+  height: auto; pointer-events: none; filter: drop-shadow(0 4px 5px #0008);
 }
 @media (max-width: 680px) {
-  .holiday-snowflake:nth-child(3n) { display: none; }
+  .holiday-snowflake:nth-of-type(4n + 1) { display: none; }
+  .site-header, .tr-top { padding-top: 21px; }
+  .trim-bow { width: 32px; height: 24px; }
+  .mascot-figure { height: 82%; }
+  .stage-bow { top: 5px; right: 8px; }
 }
-/* En movimiento reducido, los copos caen más despacio y en menor cantidad. */
 @media (prefers-reduced-motion: reduce) {
-  .holiday-atmosphere .holiday-snowflake { animation-duration: 38s !important; }
-  .holiday-snowflake:nth-child(4n + 2) { display: none; }
+  .holiday-atmosphere .holiday-snowflake { animation-duration: 42s !important; animation-delay: var(--snow-reduced-delay) !important; }
+  .holiday-atmosphere .snow-drift { animation: none !important; }
+  .holiday-snowflake:nth-of-type(4n + 2) { display: none; }
 }

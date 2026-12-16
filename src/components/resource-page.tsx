@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDownToLine, ArrowRight, CircleAlert, ExternalLink, FileImage, Monitor, ShieldCheck } from "lucide-react";
 import { DISCORD_URL } from "@/config/community";
 import { resourceItems, type ResourceId } from "@/components/resource-data";
+import { ResourceIllustration } from "@/components/resource-illustration";
 import scannerImage from "@/assets/resource-scanner.png";
 import anticheatImage from "@/assets/resource-anticheat.png";
 import servicesImage from "@/assets/resource-servicios.png";
@@ -20,20 +21,17 @@ export function ResourcePage({ id, available }: { id: ResourceId; available: boo
       </nav>
       <section className="resource-heading">
         <div className="resource-heading-copy">
-          <div className="resource-kicker"><Icon size={18} aria-hidden /> Centro de recursos</div>
+          <div className="resource-kicker"><Icon size={18} aria-hidden /> {item.eyebrow}</div>
           <h1>{item.title}</h1>
           <p>{item.description}</p>
           <div className="resource-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         </div>
-        <div className="resource-heading-art" aria-hidden>
-          <span className="resource-art-ring ring-one" /><span className="resource-art-ring ring-two" />
-          <span className="resource-art-icon"><Icon size={62} strokeWidth={1.4} /></span>
-        </div>
+        <div className="resource-heading-art"><ResourceIllustration id={id} /></div>
       </section>
       <div className="resource-grid">
         <section className="resource-card resource-visual">
           <div className="resource-card-top"><span><FileImage size={20} aria-hidden /> Vista de la herramienta</span><span className="resource-platform"><Monitor size={15} aria-hidden /> Windows</span></div>
-          <div className="resource-image-frame"><img className="resource-preview-image" src={previews[id]} alt={`Captura de ${item.product}`} /></div>
+          <div className="resource-image-frame"><img className="resource-preview-image" src={previews[id]} alt={`Captura de ${item.product}`} decoding="async" fetchPriority="high" /></div>
           <div className="resource-caption"><div><h2>{item.product}</h2><p>{item.caption}</p></div></div>
         </section>
         <section className="resource-card resource-steps">
