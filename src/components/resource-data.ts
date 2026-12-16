@@ -5,7 +5,7 @@ export const resourceItems = [
     id: "scanner", path: "/scanner", label: "Scanner", icon: ScanLine,
     menuDescription: "Seguridad y juego limpio",
     eyebrow: "Análisis de equipo", title: "Scanner",
-    description: "Prepara el análisis de tu equipo antes de participar en una partida.",
+    description: "Realiza el análisis de tu equipo después de la partida.",
     tags: ["Análisis del equipo", "Windows", "Guía de uso"],
     product: "KellerSS", caption: "Interfaz de análisis",
     steps: ["Descarga el scanner desde el enlace disponible.", "Comprueba el origen del archivo y revisa los permisos solicitados.", "Abre la herramienta y espera a que termine el análisis.", "Comparte una captura completa y legible en el hilo de tu partida."],
