@@ -71,24 +71,26 @@ function Profile() {
         ? <a href={DISCORD_URL} target="_blank" rel="noreferrer">Abrir servidor <ArrowRight size={17} aria-hidden /></a>
         : <a href="/auth/discord">Verificar con Discord <ArrowRight size={17} aria-hidden /></a>}
     </div>}
-    {stats ? <>
+    <>
       <div className="profile-section-title"><p>Rendimiento</p><h2>Estadísticas</h2></div>
       <div className="profile-stats">
-        {([{ label: "Partidas", value: stats.played, icon: Swords }, { label: "Victorias", value: stats.wins, icon: Trophy },
-          { label: "Racha actual", value: stats.streak, icon: Flame }]).map(({ label, value, icon: Icon }) =>
+        {([{ label: "Partidas", value: stats?.played, icon: Swords }, { label: "Victorias", value: stats?.wins, icon: Trophy },
+          { label: "Racha actual", value: stats?.streak, icon: Flame }]).map(({ label, value, icon: Icon }) =>
           <div className="profile-stat" key={label}>
             <span className="profile-stat-icon"><Icon size={27} aria-hidden /></span>
-            <div><strong>{value}</strong><span>{label}</span></div>
+            <div><strong aria-label={value == null ? "Dato no disponible" : undefined}>{value ?? "—"}</strong><span>{label}</span></div>
           </div>)}
       </div>
-      <section className="profile-history"><div className="profile-history-heading"><p>Actividad del jugador</p><h2>Partidas recientes</h2></div>
+      {stats ? <section className="profile-history"><div className="profile-history-heading"><p>Actividad del jugador</p><h2>Partidas recientes</h2></div>
         {stats.recent.length ? <div className="profile-history-list">{stats.recent.map((match, i) =>
           <div key={`${match.endedAt}-${i}`}><span><Activity size={19} aria-hidden /> {match.format} · {match.platform}</span>
             <strong>{match.result}</strong></div>)}</div> : <div className="profile-empty" role="status">
           <span><History size={28} aria-hidden /></span><div><h3>Aún no hay partidas</h3><p>Tu historial aparecerá aquí cuando finalices una partida.</p></div>
           <Link to="/envivo">Ver filas <ArrowRight size={18} aria-hidden /></Link>
         </div>}
-      </section>
-    </> : <p className="profile-alert" role="status">No se pudieron consultar tus estadísticas. Intenta recargar la página.</p>}
+      </section> : <div className="profile-alert profile-stats-notice" role="status">
+        <span>No se pudieron consultar tus estadísticas.</span><a href="/perfil">Reintentar</a>
+      </div>}
+    </>
   </div>;
 }

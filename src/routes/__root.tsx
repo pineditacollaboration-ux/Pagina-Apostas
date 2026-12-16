@@ -133,10 +133,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <div className={isTranscript ? undefined : "site-shell"}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       {!isTranscript && <Header user={user} />}
       <main><Outlet /></main>
       {!isTranscript && <Footer />}
+      </div>
     </QueryClientProvider>
   );
 }
