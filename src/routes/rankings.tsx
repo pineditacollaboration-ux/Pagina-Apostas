@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, CalendarDays, Clock3, Flame, Medal, Trophy } from "lucide-react";
 import { competitionQuery, useCompetition, type RankingPeriod } from "@/data/competition";
+import { HolidayCrystal, HolidaySprig, SantaHat } from "@/components/holiday-decor";
 
 export const Route = createFileRoute("/rankings")({
   head: () => ({ meta: [
@@ -29,18 +30,19 @@ function Rankings() {
   const selected = periods.find(p => p.key === period)!;
   return <div className="rank-page">
     <section className="live-hero rank-hero">
+      <HolidaySprig id="rank-sprig" className="live-sprig" />
       <div className="site-container live-hero-inner">
         <div>
           <div className={`live-connection ${data.connected ? "is-connected" : ""}`}><span aria-hidden />{data.connected ? "Bot conectado" : "Bot desconectado"}</div>
           <h1>Rankings <em>SavageX</em></h1>
           <p>Clasificación de jugadores según sus resultados registrados.</p>
         </div>
-        <div className="rank-hero-icon" aria-hidden><Trophy size={52} strokeWidth={1.5} /></div>
+        <div className="rank-hero-icon" aria-hidden><Trophy size={52} strokeWidth={1.5} /><SantaHat id="rank-hat" className="rank-hat" /></div>
       </div>
     </section>
     <div className="site-container rank-content">
       <div className="rank-filter-row">
-        <div><p>Clasificación</p><h2>{selected.title}</h2>
+        <div><p><HolidayCrystal className="section-crystal" /> Clasificación</p><h2>{selected.title}</h2>
           <small>{period === "all" ? "Incluye ajustes manuales. La racha se calcula con partidas registradas."
             : "Se calcula con las partidas finalizadas en este período."}</small></div>
         <div className="rank-periods" role="group" aria-label="Período del ranking">

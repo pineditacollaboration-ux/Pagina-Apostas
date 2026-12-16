@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import favicon from "../assets/savagex-mascota.webp";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "../components/site";
+import { HolidayAtmosphere } from "@/components/holiday-decor";
 import { getSessionUser } from "@/data/profile.functions";
 
 function NotFoundComponent() {
@@ -133,6 +134,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <HolidayAtmosphere />
       <div className={isTranscript ? undefined : "site-shell"}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       {!isTranscript && <Header user={user} />}

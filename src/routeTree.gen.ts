@@ -10,11 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnticheatRouteImport } from './routes/anticheat'
 import { Route as EnvivoRouteImport } from './routes/envivo'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RankingsRouteImport } from './routes/rankings'
+import { Route as ScannerRouteImport } from './routes/scanner'
+import { Route as ServiciosRouteImport } from './routes/servicios'
 import { Route as AuthDiscordRouteImport } from './routes/auth.discord'
 import { Route as AuthLogoutRouteImport } from './routes/auth.logout'
+import { Route as DescargaRecursoRouteImport } from './routes/descarga.$recurso'
 import { Route as PartidaPartidaRouteImport } from './routes/partida.$partida'
 import { Route as AuthDiscordAvatarRouteImport } from './routes/auth.discord.avatar'
 import { Route as AuthDiscordCallbackRouteImport } from './routes/auth.discord.callback'
@@ -23,6 +27,11 @@ import { Route as PartidaMediaRefAssetRouteImport } from './routes/partida-media
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnticheatRoute = AnticheatRouteImport.update({
+  id: '/anticheat',
+  path: '/anticheat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnvivoRoute = EnvivoRouteImport.update({
@@ -40,6 +49,16 @@ const RankingsRoute = RankingsRouteImport.update({
   path: '/rankings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScannerRoute = ScannerRouteImport.update({
+  id: '/scanner',
+  path: '/scanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosRoute = ServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthDiscordRoute = AuthDiscordRouteImport.update({
   id: '/auth/discord',
   path: '/auth/discord',
@@ -48,6 +67,11 @@ const AuthDiscordRoute = AuthDiscordRouteImport.update({
 const AuthLogoutRoute = AuthLogoutRouteImport.update({
   id: '/auth/logout',
   path: '/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescargaRecursoRoute = DescargaRecursoRouteImport.update({
+  id: '/descarga/$recurso',
+  path: '/descarga/$recurso',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartidaPartidaRoute = PartidaPartidaRouteImport.update({
@@ -73,11 +97,15 @@ const PartidaMediaRefAssetRoute = PartidaMediaRefAssetRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anticheat': typeof AnticheatRoute
   '/envivo': typeof EnvivoRoute
   '/perfil': typeof PerfilRoute
   '/rankings': typeof RankingsRoute
+  '/scanner': typeof ScannerRoute
+  '/servicios': typeof ServiciosRoute
   '/auth/discord': typeof AuthDiscordRouteWithChildren
   '/auth/logout': typeof AuthLogoutRoute
+  '/descarga/$recurso': typeof DescargaRecursoRoute
   '/partida/$partida': typeof PartidaPartidaRoute
   '/auth/discord/avatar': typeof AuthDiscordAvatarRoute
   '/auth/discord/callback': typeof AuthDiscordCallbackRoute
@@ -85,11 +113,15 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anticheat': typeof AnticheatRoute
   '/envivo': typeof EnvivoRoute
   '/perfil': typeof PerfilRoute
   '/rankings': typeof RankingsRoute
+  '/scanner': typeof ScannerRoute
+  '/servicios': typeof ServiciosRoute
   '/auth/discord': typeof AuthDiscordRouteWithChildren
   '/auth/logout': typeof AuthLogoutRoute
+  '/descarga/$recurso': typeof DescargaRecursoRoute
   '/partida/$partida': typeof PartidaPartidaRoute
   '/auth/discord/avatar': typeof AuthDiscordAvatarRoute
   '/auth/discord/callback': typeof AuthDiscordCallbackRoute
@@ -98,11 +130,15 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anticheat': typeof AnticheatRoute
   '/envivo': typeof EnvivoRoute
   '/perfil': typeof PerfilRoute
   '/rankings': typeof RankingsRoute
+  '/scanner': typeof ScannerRoute
+  '/servicios': typeof ServiciosRoute
   '/auth/discord': typeof AuthDiscordRouteWithChildren
   '/auth/logout': typeof AuthLogoutRoute
+  '/descarga/$recurso': typeof DescargaRecursoRoute
   '/partida/$partida': typeof PartidaPartidaRoute
   '/auth/discord/avatar': typeof AuthDiscordAvatarRoute
   '/auth/discord/callback': typeof AuthDiscordCallbackRoute
@@ -112,11 +148,15 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/anticheat'
     | '/envivo'
     | '/perfil'
     | '/rankings'
+    | '/scanner'
+    | '/servicios'
     | '/auth/discord'
     | '/auth/logout'
+    | '/descarga/$recurso'
     | '/partida/$partida'
     | '/auth/discord/avatar'
     | '/auth/discord/callback'
@@ -124,11 +164,15 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/anticheat'
     | '/envivo'
     | '/perfil'
     | '/rankings'
+    | '/scanner'
+    | '/servicios'
     | '/auth/discord'
     | '/auth/logout'
+    | '/descarga/$recurso'
     | '/partida/$partida'
     | '/auth/discord/avatar'
     | '/auth/discord/callback'
@@ -136,11 +180,15 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/anticheat'
     | '/envivo'
     | '/perfil'
     | '/rankings'
+    | '/scanner'
+    | '/servicios'
     | '/auth/discord'
     | '/auth/logout'
+    | '/descarga/$recurso'
     | '/partida/$partida'
     | '/auth/discord/avatar'
     | '/auth/discord/callback'
@@ -149,11 +197,15 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnticheatRoute: typeof AnticheatRoute
   EnvivoRoute: typeof EnvivoRoute
   PerfilRoute: typeof PerfilRoute
   RankingsRoute: typeof RankingsRoute
+  ScannerRoute: typeof ScannerRoute
+  ServiciosRoute: typeof ServiciosRoute
   AuthDiscordRoute: typeof AuthDiscordRouteWithChildren
   AuthLogoutRoute: typeof AuthLogoutRoute
+  DescargaRecursoRoute: typeof DescargaRecursoRoute
   PartidaPartidaRoute: typeof PartidaPartidaRoute
   PartidaMediaRefAssetRoute: typeof PartidaMediaRefAssetRoute
 }
@@ -165,6 +217,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anticheat': {
+      id: '/anticheat'
+      path: '/anticheat'
+      fullPath: '/anticheat'
+      preLoaderRoute: typeof AnticheatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/envivo': {
@@ -188,6 +247,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RankingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scanner': {
+      id: '/scanner'
+      path: '/scanner'
+      fullPath: '/scanner'
+      preLoaderRoute: typeof ScannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios': {
+      id: '/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/discord': {
       id: '/auth/discord'
       path: '/auth/discord'
@@ -200,6 +273,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/logout'
       fullPath: '/auth/logout'
       preLoaderRoute: typeof AuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descarga/$recurso': {
+      id: '/descarga/$recurso'
+      path: '/descarga/$recurso'
+      fullPath: '/descarga/$recurso'
+      preLoaderRoute: typeof DescargaRecursoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partida/$partida': {
@@ -249,11 +329,15 @@ const AuthDiscordRouteWithChildren = AuthDiscordRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnticheatRoute: AnticheatRoute,
   EnvivoRoute: EnvivoRoute,
   PerfilRoute: PerfilRoute,
   RankingsRoute: RankingsRoute,
+  ScannerRoute: ScannerRoute,
+  ServiciosRoute: ServiciosRoute,
   AuthDiscordRoute: AuthDiscordRouteWithChildren,
   AuthLogoutRoute: AuthLogoutRoute,
+  DescargaRecursoRoute: DescargaRecursoRoute,
   PartidaPartidaRoute: PartidaPartidaRoute,
   PartidaMediaRefAssetRoute: PartidaMediaRefAssetRoute,
 }

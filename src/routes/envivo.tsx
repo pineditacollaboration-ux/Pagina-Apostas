@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Activity, ListOrdered, Radio, Swords, WifiOff } from "lucide-react";
 import { MatchCard } from "@/components/competition/match-card";
 import { competitionQuery, formatStake, useCompetition } from "@/data/competition";
+import { HolidayCrystal, HolidaySprig } from "@/components/holiday-decor";
 
 export const Route = createFileRoute("/envivo")({
   head: () => ({ meta: [
@@ -24,6 +25,7 @@ function Live() {
   return (
     <div className="live-page">
       <section className="live-hero">
+        <HolidaySprig id="live-sprig" className="live-sprig" />
         <div className="site-container live-hero-inner">
           <div>
             <div className={`live-connection ${data.connected ? "is-connected" : ""}`}>
@@ -41,7 +43,7 @@ function Live() {
       <div className="site-container live-content">
         <section aria-labelledby="active-title" className="live-section">
           <div className="live-section-heading"><div className="live-section-icon"><Swords aria-hidden /></div>
-            <div><p>Actividad actual</p><h2 id="active-title">Partidas activas</h2></div>
+            <div><p><HolidayCrystal className="section-crystal" /> Actividad actual</p><h2 id="active-title">Partidas activas</h2></div>
             <span className="live-count">{data.connected ? matches.length : "—"}</span>
           </div>
           {matches.length ? <div className="cards-grid">{matches.map((m, i) => <MatchCard key={m.id} m={m} i={i} />)}</div>
@@ -49,7 +51,7 @@ function Live() {
         </section>
         <section aria-labelledby="queues-title" className="live-section">
           <div className="live-section-heading"><div className="live-section-icon"><ListOrdered aria-hidden /></div>
-            <div><p>Jugadores en espera</p><h2 id="queues-title">Filas abiertas</h2></div>
+            <div><p><HolidayCrystal className="section-crystal" /> Jugadores en espera</p><h2 id="queues-title">Filas abiertas</h2></div>
             <span className="live-count">{data.connected ? queues.length : "—"}</span>
           </div>
           {queues.length ? <div className="cards-grid">{queues.map(q => <article key={q.id} className="match-card live-queue-card">
