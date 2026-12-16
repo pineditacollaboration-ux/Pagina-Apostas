@@ -17,21 +17,26 @@ const dayMs = 24 * 60 * 60 * 1000;
 const sessionSeconds = 90 * dayMs / 1000;
 const maxSessionMs = 365 * dayMs;
 
-function config() {
+function oauthConfig() {
   const clientId = process.env.DISCORD_CLIENT_ID;
   const clientSecret = process.env.DISCORD_CLIENT_SECRET;
   const secret = process.env.AUTH_SESSION_SECRET;
   const redirect = process.env.DISCORD_REDIRECT_URI || (process.env.NODE_ENV !== "production"
     ? "http://127.0.0.1:5173/auth/discord/callback" : undefined);
-  if (!clientId || !/^\d{17,20}$/.test(clientId) || !clientSecret || !secret || secret.length < 32 || !redirect) return null;
+  if (!clientId || !/^\d{17,20}$/.test(clientId)) return { settings: null, problem: "client_id" } as const;
+  if (!clientSecret) return { settings: null, problem: "client_secret" } as const;
+  if (!secret || secret.length < 32) return { settings: null, problem: "session_secret" } as const;
+  if (!redirect) return { settings: null, problem: "redirect_uri" } as const;
   try {
     const url = new URL(redirect);
-    if (url.protocol !== "https:" && !(url.protocol === "http:" && ["127.0.0.1", "localhost"].includes(url.hostname))) return null;
-    if (url.pathname !== "/auth/discord/callback" || url.search || url.hash) return null;
-    return { clientId, secret, redirect: url.toString(), secure: url.protocol === "https:", origin: url.origin,
-      clientSecret };
-  } catch { return null; }
+    if (url.protocol !== "https:" && !(url.protocol === "http:" && ["127.0.0.1", "localhost"].includes(url.hostname))) return { settings: null, problem: "redirect_uri" } as const;
+    if (url.pathname !== "/auth/discord/callback" || url.search || url.hash) return { settings: null, problem: "redirect_uri" } as const;
+    return { settings: { clientId, secret, redirect: url.toString(), secure: url.protocol === "https:", origin: url.origin,
+      clientSecret }, problem: null } as const;
+  } catch { return { settings: null, problem: "redirect_uri" } as const; }
 }
+
+function config() { return oauthConfig().settings; }
 
 function signature(value: string, secret: string) {
   return createHmac("sha256", secret).update(value).digest("base64url");
@@ -166,8 +171,8 @@ async function joinCommunity(userId: string, accessToken: string): Promise<Membe
 }
 
 export function beginDiscordLogin() {
-  const settings = config();
-  if (!settings) return redirectTo("/perfil?error=config");
+  const { settings, problem } = oauthConfig();
+  if (!settings) return redirectTo(`/perfil?error=config&reason=${problem}`);
   const state = randomBytes(32).toString("base64url");
   const verifier = randomBytes(32).toString("base64url");
   const challenge = createHash("sha256").update(verifier).digest("base64url");

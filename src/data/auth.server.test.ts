@@ -29,7 +29,18 @@ describe("sesión de Discord", () => {
     expect(location.searchParams.get("code_challenge_method")).toBe("S256");
     expect(response.headers.get("set-cookie")).toContain("HttpOnly");
     vi.stubEnv("DISCORD_CLIENT_SECRET", "");
-    expect(beginDiscordLogin().headers.get("location")).toBe("/perfil?error=config");
+    expect(beginDiscordLogin().headers.get("location")).toBe("/perfil?error=config&reason=client_secret");
+  });
+
+  it("identifica errores de configuración sin exponer valores", () => {
+    vi.stubEnv("DISCORD_CLIENT_ID", "invalid");
+    expect(beginDiscordLogin().headers.get("location")).toBe("/perfil?error=config&reason=client_id");
+    vi.stubEnv("DISCORD_CLIENT_ID", id);
+    vi.stubEnv("AUTH_SESSION_SECRET", "short");
+    expect(beginDiscordLogin().headers.get("location")).toBe("/perfil?error=config&reason=session_secret");
+    vi.stubEnv("AUTH_SESSION_SECRET", secret);
+    vi.stubEnv("DISCORD_REDIRECT_URI", "https://example.com/wrong");
+    expect(beginDiscordLogin().headers.get("location")).toBe("/perfil?error=config&reason=redirect_uri");
   });
 
   it("renueva sesiones válidas próximas a vencer sin aceptar firmas alteradas", () => {

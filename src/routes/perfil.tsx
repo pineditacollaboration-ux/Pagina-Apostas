@@ -6,16 +6,25 @@ import { DISCORD_URL } from "@/config/community";
 import { getMyProfile } from "@/data/profile.functions";
 
 export const Route = createFileRoute("/perfil")({
-  validateSearch: (search: Record<string, unknown>): { error?: string } =>
-    typeof search.error === "string" ? { error: search.error } : {},
+  validateSearch: (search: Record<string, unknown>): { error?: string; reason?: string } => ({
+    ...(typeof search.error === "string" ? { error: search.error } : {}),
+    ...(typeof search.reason === "string" ? { reason: search.reason } : {}),
+  }),
   loader: () => getMyProfile(),
   head: () => ({ meta: [{ title: "Mi perfil — SavageX Apostas" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: Profile,
 });
 
+const configHelp: Record<string, string> = {
+  client_id: "Revisa DISCORD_CLIENT_ID en Netlify. Debe contener el ID numérico de la aplicación de Discord.",
+  client_secret: "Falta DISCORD_CLIENT_SECRET en la configuración del servidor de Netlify.",
+  session_secret: "Revisa AUTH_SESSION_SECRET en Netlify. Debe tener al menos 32 caracteres.",
+  redirect_uri: "Revisa DISCORD_REDIRECT_URI en Netlify. Debe ser una URL válida que termine en /auth/discord/callback.",
+};
+
 function Profile() {
   const { user, stats } = Route.useLoaderData();
-  const { error } = Route.useSearch();
+  const { error, reason } = Route.useSearch();
   if (!user) return <div className="site-container profile-page">
     <section className="profile-login-card">
       <div className="profile-icon"><UserRound size={34} aria-hidden /></div>
@@ -23,7 +32,7 @@ function Profile() {
       <h1>Tu perfil SavageX</h1>
       <p>Inicia sesión con Discord para consultar tus partidas, victorias y racha.</p>
       {error && <div role="alert" className="profile-alert">{error === "config"
-        ? "El inicio de sesión todavía no está configurado. Revisa la configuración de Discord."
+        ? (reason && Object.hasOwn(configHelp, reason) ? configHelp[reason] : "El inicio de sesión todavía no está configurado. Revisa la configuración de Discord.")
         : "No se pudo completar el inicio de sesión. Inténtalo de nuevo."}</div>}
       <a href="/auth/discord" className="profile-login-button"><DiscordIcon /> Iniciar sesión con Discord <ArrowRight size={19} aria-hidden /></a>
     </section>
