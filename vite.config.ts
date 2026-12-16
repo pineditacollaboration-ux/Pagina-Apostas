@@ -1,0 +1,5 @@
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+
+export default defineConfig({
+  nitro: { preset: process.env.VERCEL ? "vercel" : process.env.NETLIFY ? "netlify" : "node-server" },
+});

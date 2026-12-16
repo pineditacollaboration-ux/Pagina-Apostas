@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1d4d52"/><stop offset="1" stop-color="#141d2a"/></linearGradient><linearGradient id="armor" x2=".8" y2="1"><stop stop-color="#e4e7ec"/><stop offset=".45" stop-color="#727e91"/><stop offset="1" stop-color="#242a38"/></linearGradient></defs>
+<rect width="96" height="96" rx="20" fill="url(#bg)"/>
+<path d="M-4 69 67-2M11 96 96 11M47 100l53-53" stroke="#7ae6dc" stroke-width="2" opacity=".32"/>
+<path d="M8 96c3-19 16-28 40-30 24 2 37 11 40 30" fill="#252733" stroke="#7ae6dc" stroke-width="2"/>
+<path d="m24 36 5-16 19-9 19 9 5 16-5 25-19 18-19-18z" fill="url(#armor)" stroke="#242a34" stroke-width="3"/><path d="m27 34 21-10 21 10-4 13-17 7-17-7z" fill="#192830"/><path d="m31 37 17-6 17 6-3 5-14 5-14-5z" fill="#7ae6dc"/><path d="m35 52 13 9 13-9-4 13-9 8-9-8z" fill="#3b4b52"/>
+</svg>
